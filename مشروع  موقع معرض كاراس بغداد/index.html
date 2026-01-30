@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض كاراس بغداد  </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">معرض كاراس بغداد</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#furniture">الأثاث</a></li>
+                    <li><a href="#kitchens">المطابخ</a></li>
+                    <li><a href="#decorations">الديكورات</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h2>اكتشف الجمال والفخامة لمنزلك</h2>
+                <p>مجموعة فريدة من الأثاث العصري، المطابخ العملية، والديكورات الراقية.</p>
+                <a href="#products" class="btn">تصفح منتجاتنا</a>
+            </div>
+        </section>
+
+        <section id="products" class="products-gallery container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">الكل</button>
+                <button class="filter-btn" data-category="furniture">الأثاث</button>
+                <button class="filter-btn" data-category="kitchens">المطابخ</button>
+                <button class="filter-btn" data-category="decorations">الديكورات</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item furniture">
+                    <img src="images/furniture1.jpg" alt="طقم كنب مودرن">
+                    <div class="item-info">
+                        <h3>طقم كنب مودرن</h3>
+                        <p>تصميم أنيق وعصري يضيف لمسة من الرقي لغرفة المعيشة.</p>
+                        <span class="price">$ 4,500</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item kitchens">
+                    <img src="images/kitchen1.jpg" alt="مطبخ حديث بتصميم مفتوح">
+                    <div class="item-info">
+                        <h3>مطبخ حديث</h3>
+                        <p>مطبخ عملي بتصميم مفتوح ومساحات تخزين ذكية.</p>
+                        <span class="price">$ 12,000</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item decorations">
+                    <img src="images/decoration1.jpg" alt="تحفة فنية جدارية">
+                    <div class="item-info">
+                        <h3>تحفة فنية جدارية</h3>
+                        <p>لوحة فنية فريدة تضفي جمالاً وجاذبية على الجدران.</p>
+                        <span class="price">$ 350</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item furniture">
+                    <img src="images/furniture2.jpg" alt="طاولة قهوة خشبية">
+                    <div class="item-info">
+                        <h3>طاولة قهوة أنيقة</h3>
+                        <p>طاولة قهوة بتصميم خشبي طبيعي ومظهر جذاب.</p>
+                        <span class="price">SR 800</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item kitchens">
+                    <img src="images/kitchen2.jpg" alt="خزائن مطبخ عصرية">
+                    <div class="item-info">
+                        <h3>خزائن مطبخ عصرية</h3>
+                        <p>خزائن مطبخ ذات جودة عالية وتصميم حديث.</p>
+                        <span class="price">SR 7,000</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item decorations">
+                    <img src="images/decoration2.jpg" alt="إضاءة معلقة مبتكرة">
+                    <div class="item-info">
+                        <h3>إضاءة معلقة مبتكرة</h3>
+<p>مصباح معلق بتصميم فريد يضيء المساحة بجمال.</p>
+                        <span class="price">SR 550</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer" id="contact">
+        <div class="container">
+            <p>&copy; 2026 أناقة المنزل. (كاراس بغداد).</p>
+            <div class="social-links">
+                <a href="#" class="social-icon">Facebook</a>
+                <a href="#" class="social-icon">Inestegram</a>
+                <a href="#" class="social-icon">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.dataset.category;
+
+                    galleryItems.forEach(item => {
+                        if (category === 'all' || item.classList.contains(category)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    
+    <div id="fullScreenViewer" class="viewer-overlay">
+    <span class="close-viewer">&times;</span>
+    <img class="viewer-img" id="imgDisplay">
+    <div id="viewerCaption"></div>
+</div>
+
+</body>
+</html>
